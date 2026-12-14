@@ -1,0 +1,16 @@
+# Power BI Desktop local files (cache can contain data; settings are per machine)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Source data (download from the challenge page)
+*.xlsx
+*.csv
+
+# 3D visual build output
+node_modules/
+.tmp/
+dist/
+
+# Windows / Google Drive
+desktop.ini
+Thumbs.db

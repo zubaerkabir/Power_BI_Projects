@@ -1,0 +1,38 @@
+{
+    "dataRoles": [
+        { "displayName": "Row (X axis)", "name": "xAxis", "kind": "Grouping" },
+        { "displayName": "Column (depth axis)", "name": "zAxis", "kind": "Grouping" },
+        { "displayName": "Bar height", "name": "height", "kind": "Measure" },
+        { "displayName": "Bar colour (margin %)", "name": "colour", "kind": "Measure" }
+    ],
+    "objects": {
+        "scene": {
+            "properties": {
+                "autoRotate": { "type": { "bool": true } },
+                "rotateSpeed": { "type": { "numeric": true } },
+                "showLabels": { "type": { "bool": true } },
+                "threshold": { "type": { "numeric": true } }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                { "xAxis": { "max": 1 }, "zAxis": { "max": 1 }, "height": { "max": 1 }, "colour": { "max": 1 } }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "xAxis" } },
+                        { "for": { "in": "zAxis" } },
+                        { "for": { "in": "height" } },
+                        { "for": { "in": "colour" } }
+                    ],
+                    "dataReductionAlgorithm": { "top": { "count": 2000 } }
+                }
+            }
+        }
+    ],
+    "supportsHighlight": false,
+    "privileges": []
+}
